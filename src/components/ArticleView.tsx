@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   FileText, 
   ExternalLink, 
@@ -43,6 +43,12 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   const [fontSize, setFontSize] = useState<'normal' | 'large' | 'xlarge'>('normal');
   const [copiedLink, setCopiedLink] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(() => getBookmarks().includes(article.slug));
+
+  useEffect(() => {
+    if (article.slug === 'aadhaar-card-address-update' && new URLSearchParams(window.location.search).get('highlight') === 'uidai') {
+      document.getElementById('uidai-official-link')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [article.slug]);
 
   const loc = localizeArticle(article, language);
   const category = CATEGORIES.find(c => c.id === article.categoryId);
@@ -223,12 +229,13 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
         {/* Primary Action Buttons Bar */}
         <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
           <a
-            href={article.officialPortalUrl}
+            id={article.slug === 'aadhaar-card-address-update' && new URLSearchParams(window.location.search).get('highlight') === 'uidai' ? 'uidai-official-link' : undefined}
+            href={article.slug === 'aadhaar-card-address-update' && new URLSearchParams(window.location.search).get('highlight') === 'uidai' ? 'https://myaadhaar.uidai.gov.in/en_IN' : article.officialPortalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold rounded-xl shadow-sm transition-all hover:shadow-md cursor-pointer"
+            className={`flex items-center gap-2 px-5 py-2.5 text-white text-sm font-bold rounded-xl shadow-sm transition-all hover:shadow-md cursor-pointer ${article.slug === 'aadhaar-card-address-update' && new URLSearchParams(window.location.search).get('highlight') === 'uidai' ? 'bg-emerald-600 hover:bg-emerald-700 ring-4 ring-amber-300 ring-offset-2 shadow-lg shadow-emerald-200' : 'bg-orange-600 hover:bg-orange-700'}`}
           >
-            <span>{pick('आधिकारिक पोर्टल पर जाएँ ↗', 'Visit Official Portal ↗')}</span>
+            <span>{article.slug === 'aadhaar-card-address-update' && new URLSearchParams(window.location.search).get('highlight') === 'uidai' ? pick('UIDAI की आधिकारिक वेबसाइट खोलें ↗', 'Open Official UIDAI Website ↗') : pick('आधिकारिक पोर्टल पर जाएँ ↗', 'Visit Official Portal ↗')}</span>
             <ExternalLink className="w-4 h-4" />
           </a>
 
