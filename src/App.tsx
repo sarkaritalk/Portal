@@ -278,9 +278,8 @@ export default function App() {
           <ArticleView
             article={currentArticle}
             allArticles={articles}
-            videos={[]}
+            videos={videos}
             onNavigate={navigateTo}
-            onOpenVideo={(video) => setVideoModal(video)}
           />
         )}
 
