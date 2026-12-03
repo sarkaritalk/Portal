@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Youtube, ExternalLink, Play, Calendar, FileText, X } from 'lucide-react';
+import { Youtube, Play, Calendar, FileText, X } from 'lucide-react';
 import { YouTubeVideo, CategoryId } from '../types';
 import { CATEGORIES } from '../data/categories';
 import { useLanguage } from '../context/LanguageContext';
@@ -90,8 +90,6 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredVideos.map(video => {
           const category = CATEGORIES.find(c => c.id === video.categoryId);
-          const thumbnailUrl = video.thumbnailUrl || `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
-          const watchUrl = `https://www.youtube.com/watch?v=${video.youtubeId}`;
           const videoTitle = getVideoTitle(video);
           const videoDesc = getVideoDesc(video);
 
@@ -101,18 +99,10 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({
               className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-md transition-all group flex flex-col justify-between"
             >
               <div>
-                <div 
-                  onClick={() => onOpenVideoModal ? onOpenVideoModal(video) : window.open(watchUrl, '_blank')}
-                  className="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer"
-                >
-                  <img
-                    src={thumbnailUrl}
-                    alt={videoTitle}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <div className="relative aspect-video bg-slate-900 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-black" />
+                  <div className="absolute inset-0 bg-slate-950/25 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg">
                       <Play className="w-5 h-5 fill-current ml-0.5" />
                     </div>
                   </div>
@@ -134,9 +124,8 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({
                     </span>
                   </div>
 
-                  <h3 
-                    onClick={() => onOpenVideoModal ? onOpenVideoModal(video) : window.open(watchUrl, '_blank')}
-                    className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-red-700 transition-colors leading-snug cursor-pointer line-clamp-2"
+                  <h3
+                    className="text-sm sm:text-base font-bold text-slate-900 leading-snug line-clamp-2"
                   >
                     {videoTitle}
                   </h3>
@@ -150,22 +139,13 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({
               <div className="p-4 pt-0 space-y-2">
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => onOpenVideoModal ? onOpenVideoModal(video) : window.open(watchUrl, '_blank')}
-                    className="flex-1 py-2 px-3 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                    type="button"
+                    aria-disabled="true"
+                    className="flex-1 py-2 px-3 bg-red-600 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-2xs cursor-default"
                   >
-                    <Youtube className="w-3.5 h-3.5 fill-current" />
+                    <Play className="w-3.5 h-3.5 fill-current" />
                     <span>{pick('वीडियो देखें', 'Watch Video')}</span>
                   </button>
-
-                  <a
-                    href={watchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 border border-slate-200 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors"
-                    title={pick('YouTube पर अलग टैब में खोलें', 'Open on YouTube in new tab')}
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
                 </div>
 
                 {video.relatedArticleSlug && (
