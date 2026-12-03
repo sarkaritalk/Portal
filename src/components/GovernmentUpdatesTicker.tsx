@@ -37,6 +37,15 @@ const OFFICIAL_LINKS: TickerLink[] = [
     deadlinePrompt: true,
   },
   {
+    id: 'employment-news',
+    categoryHi: 'रोज़गार समाचार',
+    categoryEn: 'Employment News',
+    titleHi: 'केंद्र और राज्य सरकार की नौकरियाँ — रोज़गार समाचार',
+    titleEn: 'Central and State Government vacancies — Employment News',
+    url: 'https://employmentnews.gov.in/',
+    deadlinePrompt: true,
+  },
+  {
     id: 'upsc',
     categoryHi: 'भर्ती और परीक्षाएँ',
     categoryEn: 'Recruitment & Exams',
@@ -129,7 +138,6 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
           <span className="max-w-[92px] text-[10px] sm:max-w-none sm:text-xs font-black leading-tight tracking-wide text-white">
             {pick('सरकारी अपडेट', 'GOVT UPDATES', 'सरकारी अपडेट • GOVT UPDATES')}
           </span>
-          <span className="ml-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-300 ring-2 ring-emerald-300/20" aria-hidden="true" />
         </div>
 
         <div className="government-ticker__viewport flex min-w-0 flex-1 items-center overflow-hidden">
