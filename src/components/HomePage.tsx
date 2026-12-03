@@ -41,7 +41,6 @@ interface HomePageProps {
   videos: YouTubeVideo[];
   onNavigate: (tab: string, param?: string) => void;
   onOpenSearch: () => void;
-  onOpenVideo: (video: YouTubeVideo) => void;
   onOpenNewsletter: () => void;
   onOpenEligibilityChecker?: () => void;
 }
