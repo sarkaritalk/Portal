@@ -50,7 +50,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   articles,
   videos,
   onNavigate,
-  onOpenVideo,
   onOpenNewsletter,
   onOpenEligibilityChecker,
 }) => {
