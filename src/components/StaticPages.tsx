@@ -307,7 +307,7 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
             </h3>
             <p>
               {pick(
-                'यदि वेबसाइट पर Google AdSense विज्ञापन दिखाए जाते हैं, तो Google और उसके विज्ञापन पार्टनर विज्ञापन दिखाने, उनकी आवृत्ति नियंत्रित करने और प्रदर्शन मापने के लिए cookies, web beacons, IP address या अन्य पहचान तकनीकों का उपयोग कर सकते हैं। ये तकनीकें आपकी इस वेबसाइट या अन्य वेबसाइटों पर पिछली विज़िट से संबंधित जानकारी का उपयोग कर सकती हैं।',
+                'यदि वेबसाइट पर Google AdSense विज्ञापन दिखाए जाते हैं, तो Google और अन्य तृतीय-पक्ष विज्ञापन विक्रेता विज्ञापन दिखाने, उनकी आवृत्ति नियंत्रित करने और प्रदर्शन मापने के लिए cookies, web beacons, IP address या अन्य पहचान तकनीकों का उपयोग कर सकते हैं। ये विक्रेता इस वेबसाइट या अन्य वेबसाइटों पर आपकी पिछली विज़िट की जानकारी के आधार पर विज्ञापन दिखा सकते हैं। लागू होने पर, विज्ञापन सेवाओं के लिए आवश्यक सहमति संबंधित क्षेत्रीय नियमों के अनुसार ली जाएगी।',
                 'If Google AdSense ads are displayed on this website, Google and its advertising partners may use cookies, web beacons, IP addresses, or similar identifiers to serve ads, control ad frequency, and measure performance. These technologies may use information about visits to this or other websites.'
               )}
             </p>
