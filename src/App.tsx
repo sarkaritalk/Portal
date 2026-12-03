@@ -195,7 +195,6 @@ export default function App() {
             videos={videos}
             onNavigate={navigateTo}
             onOpenSearch={() => setSearchModalOpen(true)}
-            onOpenVideo={(video) => setVideoModal(video)}
             onOpenNewsletter={() => setNewsletterOpen(true)}
             onOpenEligibilityChecker={() => setEligibilityOpen(true)}
           />
