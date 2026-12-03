@@ -82,8 +82,6 @@ export default function App() {
         setActiveTab('bihar-schemes');
       } else if (tabParam === 'eligibility') {
         setEligibilityOpen(true);
-      } else if (tabParam === 'videos') {
-        setActiveTab('home');
       } else if (tabParam) {
         setActiveTab(tabParam);
       } else {
