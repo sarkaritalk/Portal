@@ -31,6 +31,7 @@ import { OFFICIAL_PORTALS } from '../data/officialPortals';
 import { ArticleCard } from './ArticleCard';
 import { BiharServicesDirectory } from './BiharServicesDirectory';
 import { QuickAccessShortcuts } from './QuickAccessShortcuts';
+import { GovernmentUpdatesTicker } from './GovernmentUpdatesTicker';
 import { SOCIAL_CONFIG, getWhatsAppUrl } from '../config/social';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORIES_EN, PORTALS_EN } from '../data/translations/directoryTranslations';
@@ -133,7 +134,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* 2. Hero Content Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+          <div className="mb-5 sm:mb-7">
+            <GovernmentUpdatesTicker articles={articles} onNavigate={onNavigate} />
+          </div>
           <div className="max-w-2xl lg:max-w-2xl text-left flex flex-col items-start">
             
             {/* Small Label */}
