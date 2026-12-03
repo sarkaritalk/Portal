@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { ArticleView } from './components/ArticleView';
 import { CategoryPage } from './components/CategoryPage';
+import { VideoLibrary } from './components/VideoLibrary';
 import { PortalsDirectory } from './components/PortalsDirectory';
 import { StatusTrackerHub } from './components/StatusTrackerHub';
 import { AdminPanel } from './components/AdminPanel';
@@ -292,6 +293,15 @@ export default function App() {
             onSelectArticle={(slug) => navigateTo('article', slug)}
             onNavigateHome={() => navigateTo('home')}
             onSelectCategory={(id) => navigateTo('category', id)}
+          />
+        )}
+
+        {activeTab === 'videos' && (
+          <VideoLibrary
+            videos={videos}
+            onNavigateToArticle={(slug) => navigateTo('article', slug)}
+            selectedVideoModal={videoModal}
+            onCloseVideoModal={() => setVideoModal(null)}
           />
         )}
 
