@@ -10,8 +10,10 @@ interface GovernmentUpdatesTickerProps {
 
 type TickerLink = {
   id: string;
-  category: string;
-  title: string;
+  categoryHi: string;
+  categoryEn: string;
+  titleHi: string;
+  titleEn: string;
   url: string;
   deadlinePrompt?: boolean;
 };
@@ -19,48 +21,60 @@ type TickerLink = {
 const OFFICIAL_LINKS: TickerLink[] = [
   {
     id: 'pib',
-    category: 'Government Updates',
-    title: 'Latest Government of India press releases',
+    categoryHi: 'सरकारी घोषणाएँ',
+    categoryEn: 'Government Updates',
+    titleHi: 'भारत सरकार की नवीनतम प्रेस विज्ञप्तियाँ',
+    titleEn: 'Latest Government of India press releases',
     url: 'https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1',
   },
   {
     id: 'ncs',
-    category: 'Government Jobs',
-    title: 'Government job vacancies — National Career Service',
+    categoryHi: 'सरकारी नौकरियाँ',
+    categoryEn: 'Government Jobs',
+    titleHi: 'नेशनल करियर सर्विस पर सरकारी नौकरी की रिक्तियाँ',
+    titleEn: 'Government job vacancies — National Career Service',
     url: 'https://www.ncs.gov.in/pages/govt-job-vacancies.aspx',
     deadlinePrompt: true,
   },
   {
     id: 'upsc',
-    category: 'Recruitment & Exams',
-    title: 'UPSC active examinations and application notices',
+    categoryHi: 'भर्ती और परीक्षाएँ',
+    categoryEn: 'Recruitment & Exams',
+    titleHi: 'UPSC की सक्रिय परीक्षाएँ और आवेदन सूचनाएँ',
+    titleEn: 'UPSC active examinations and application notices',
     url: 'https://www.upsc.gov.in/active-examinations/',
     deadlinePrompt: true,
   },
   {
     id: 'bpsc',
-    category: 'Bihar Recruitment',
-    title: 'BPSC recruitment notices',
+    categoryHi: 'बिहार भर्ती',
+    categoryEn: 'Bihar Recruitment',
+    titleHi: 'BPSC की भर्ती सूचनाएँ',
+    titleEn: 'BPSC recruitment notices',
     url: 'https://bpsc.bihar.gov.in/recruitment/',
     deadlinePrompt: true,
   },
   {
     id: 'bssc',
-    category: 'Bihar Recruitment',
-    title: 'BSSC official notices and advertisements',
+    categoryHi: 'बिहार भर्ती',
+    categoryEn: 'Bihar Recruitment',
+    titleHi: 'BSSC की आधिकारिक सूचनाएँ और विज्ञापन',
+    titleEn: 'BSSC official notices and advertisements',
     url: 'https://bssc.bihar.gov.in/',
     deadlinePrompt: true,
   },
   {
     id: 'schemes',
-    category: 'Government Schemes',
-    title: 'Find Central and State Government schemes — myScheme',
+    categoryHi: 'सरकारी योजनाएँ',
+    categoryEn: 'Government Schemes',
+    titleHi: 'केंद्र और राज्य सरकार की योजनाएँ खोजें — myScheme',
+    titleEn: 'Find Central and State Government schemes — myScheme',
     url: 'https://www.myscheme.gov.in/',
   },
 ];
 
 export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = ({ articles, onNavigate }) => {
-  const { isHindi, isEnglish, isBilingual, pick } = useLanguage();
+  const { isHindi, isEnglish, pick } = useLanguage();
 
   const publishedGuides = [...articles]
     .filter(article => article.status === 'published' && article.statusVerification === 'verified')
@@ -75,8 +89,8 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
       rel="noopener noreferrer"
       className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-amber-300/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
     >
-      <span className="text-amber-300">{item.category}</span>
-      <span className="text-white/90">{pick(item.title, item.title, `${item.title} • ${item.category}`)}</span>
+      <span className="text-amber-300">{pick(item.categoryHi, item.categoryEn, `${item.categoryHi} • ${item.categoryEn}`)}</span>
+      <span className="text-white/90">{pick(item.titleHi, item.titleEn, `${item.titleHi} • ${item.titleEn}`)}</span>
       {item.deadlinePrompt && (
         <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-1 text-[10px] font-black text-slate-950">
           <Clock3 className="h-3 w-3" />
