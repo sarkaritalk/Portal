@@ -130,7 +130,7 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
   return (
     <section
       aria-label={pick('सरकारी अपडेट और आधिकारिक सूचनाएँ', 'Government updates and official notices')}
-      className="w-full max-w-[88%] sm:max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-slate-950/40 shadow-md shadow-slate-950/10 backdrop-blur-sm"
+      className="w-full max-w-[72%] sm:max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-slate-950/40 shadow-md shadow-slate-950/10 backdrop-blur-sm"
     >
       <div className="flex min-h-[42px] items-stretch">
         <div className="z-10 flex shrink-0 items-center gap-1.5 border-r border-white/10 bg-red-700/85 px-2.5 sm:px-3">
