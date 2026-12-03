@@ -31,6 +31,7 @@ import { OFFICIAL_PORTALS } from '../data/officialPortals';
 import { ArticleCard } from './ArticleCard';
 import { BiharServicesDirectory } from './BiharServicesDirectory';
 import { QuickAccessShortcuts } from './QuickAccessShortcuts';
+import { GovernmentUpdatesTicker } from './GovernmentUpdatesTicker';
 import { SOCIAL_CONFIG, getWhatsAppUrl } from '../config/social';
 import { useLanguage } from '../context/LanguageContext';
 import { CATEGORIES_EN, PORTALS_EN } from '../data/translations/directoryTranslations';
@@ -41,7 +42,6 @@ interface HomePageProps {
   videos: YouTubeVideo[];
   onNavigate: (tab: string, param?: string) => void;
   onOpenSearch: () => void;
-  onOpenVideo: (video: YouTubeVideo) => void;
   onOpenNewsletter: () => void;
   onOpenEligibilityChecker?: () => void;
 }
@@ -50,7 +50,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   articles,
   videos,
   onNavigate,
-  onOpenVideo,
   onOpenNewsletter,
   onOpenEligibilityChecker,
 }) => {
@@ -134,6 +133,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* 2. Hero Content Container */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="mb-5 sm:mb-7">
+            <GovernmentUpdatesTicker articles={articles} onNavigate={onNavigate} />
+          </div>
           <div className="max-w-2xl lg:max-w-2xl text-left flex flex-col items-start">
             
             {/* Small Label */}
@@ -199,10 +201,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={handleScrollToTools}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-red-500/40"
+                className="group inline-flex items-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-red-500/40"
               >
                 <span>{pick('सभी टूल्स देखें', 'Explore All Tools', 'Explore All Tools • सभी टूल्स देखें')}</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-5 h-5 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.75)] group-active:translate-x-2" />
               </button>
             </div>
 
@@ -537,6 +539,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ============================================================
           YOUTUBE VIDEO GUIDES SECTION
          ============================================================ */}
+      {videos.length > 0 && (
       <section className="bg-slate-900 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
@@ -579,18 +582,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="bg-slate-800/80 rounded-2xl border border-slate-700 overflow-hidden group flex flex-col justify-between hover:border-red-500 transition-all shadow-xs"
                 >
                   <div>
-                    <div 
-                      onClick={() => onOpenVideo(video)}
-                      className="relative aspect-video bg-black overflow-hidden cursor-pointer"
-                    >
-                      <img
-                        src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                        alt={videoTitle}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-                        <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="relative aspect-video bg-black overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-black" />
+                      <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg">
                           <Youtube className="w-5 h-5 fill-current" />
                         </div>
                       </div>
@@ -605,9 +600,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span className="text-[10px] font-bold text-amber-400 block">
                         {video.publishedDate}
                       </span>
-                      <h3 
-                        onClick={() => onOpenVideo(video)}
-                        className="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 cursor-pointer leading-snug"
+                      <h3
+                        className="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 leading-snug"
                       >
                         {videoTitle}
                       </h3>
@@ -616,8 +610,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                   <div className="p-3.5 pt-0">
                     <button
-                      onClick={() => onOpenVideo(video)}
-                      className="w-full py-2 bg-slate-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      type="button"
+                      aria-disabled="true"
+                      className="w-full py-2 bg-slate-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-default"
                     >
                       <span>{pick('वीडियो देखें', 'Watch Video')}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -629,6 +624,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+      )}
 
       {/* ============================================================
           OFFICIAL GOVERNMENT PORTALS SHOWCASE

@@ -11,3 +11,37 @@
 .font-hindi {
   font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
 }
+
+
+@keyframes government-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.government-ticker__track {
+  animation: government-ticker-scroll 76s linear infinite;
+  will-change: transform;
+}
+
+.government-ticker__viewport:hover .government-ticker__track,
+.government-ticker__viewport:focus-within .government-ticker__track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .government-ticker__track {
+    animation-duration: 92s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .government-ticker__track {
+    animation: none;
+    transform: none;
+  }
+
+  .government-ticker__viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+}

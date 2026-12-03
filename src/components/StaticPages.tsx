@@ -20,6 +20,11 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(`Sarkari Talk: ${formData.subject || 'Reader feedback'}`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nContact: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:Sarkaritalk23@gmail.com?subject=${subject}&body=${body}`;
     setContactSubmitted(true);
   };
 
@@ -47,8 +52,8 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
             <div className="p-4 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 font-medium">
               <strong>{pick('महत्वपूर्ण घोषणा:', 'Important Notice:')}</strong>{' '}
               {pick(
-                'Sarkari Talk (sarkaritalk.in) एक पूर्णतः स्वतंत्र और गैर-सरकारी वेबसाइट है। इसका भारत सरकार (Government of India) या बिहार सरकार (Government of Bihar) या किसी भी अन्य राज्य सरकार अथवा सरकारी विभाग से कोई प्रत्यक्ष या अप्रत्यक्ष संबंध नहीं है।',
-                'Sarkari Talk (sarkaritalk.in) is a strictly independent and non-government informational website. It has no direct or indirect affiliation with the Government of India, the Government of Bihar, or any other state government department or ministry.'
+                'Sarkari Talk एक पूर्णतः स्वतंत्र और गैर-सरकारी वेबसाइट है। इसका भारत सरकार (Government of India) या बिहार सरकार (Government of Bihar) या किसी भी अन्य राज्य सरकार अथवा सरकारी विभाग से कोई प्रत्यक्ष या अप्रत्यक्ष संबंध नहीं है।',
+                'Sarkari Talk is a strictly independent and non-government informational website. It has no direct or indirect affiliation with the Government of India, the Government of Bihar, or any other state government department or ministry.'
               )}
             </div>
 
@@ -289,12 +294,52 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
               )}
             </p>
             <h3 className="text-base font-bold text-slate-900">
-              {pick('3. बाह्य वेबसाइट लिंक', '3. External Official Portal Links')}
+              {pick('3. ब्राउज़र स्टोरेज और वेबसाइट उपयोग', '3. Browser Storage & Website Usage')}
             </h3>
             <p>
               {pick(
-                'हमारी वेबसाइट पर भारत सरकार एवं बिहार सरकार के आधिकारिक पोर्टल्स के लिंक दिए गए हैं। उन पोर्टल्स पर जाने के बाद उनकी अपनी गोपनीयता नीतियां लागू होती हैं।',
-                'Our website links directly to official Central and Bihar Government portals. Once redirected to an official government site, its own privacy policy governs your session.'
+                'बुकमार्क, भाषा चयन और फॉन्ट-साइज जैसी प्राथमिकताएं आपके ब्राउज़र के LocalStorage में सेव हो सकती हैं। वेबसाइट की सुरक्षा, संचालन और प्रदर्शन के लिए IP address, browser type और access logs जैसी तकनीकी जानकारी भी प्रोसेस हो सकती है।',
+                'Preferences such as bookmarks, language selection, and font size may be stored in your browser LocalStorage. Technical information such as IP address, browser type, and access logs may also be processed for website security, operation, and performance.'
+              )}
+            </p>
+            <h3 className="text-base font-bold text-slate-900">
+              {pick('4. Google AdSense और विज्ञापन कुकीज़', '4. Google AdSense & Advertising Cookies')}
+            </h3>
+            <p>
+              {pick(
+                'यदि वेबसाइट पर Google AdSense विज्ञापन दिखाए जाते हैं, तो Google और अन्य तृतीय-पक्ष विज्ञापन विक्रेता विज्ञापन दिखाने, उनकी आवृत्ति नियंत्रित करने और प्रदर्शन मापने के लिए cookies, web beacons, IP address या अन्य पहचान तकनीकों का उपयोग कर सकते हैं। ये विक्रेता इस वेबसाइट या अन्य वेबसाइटों पर आपकी पिछली विज़िट की जानकारी के आधार पर विज्ञापन दिखा सकते हैं। लागू होने पर, विज्ञापन सेवाओं के लिए आवश्यक सहमति संबंधित क्षेत्रीय नियमों के अनुसार ली जाएगी।',
+                'If Google AdSense ads are displayed on this website, Google and its advertising partners may use cookies, web beacons, IP addresses, or similar identifiers to serve ads, control ad frequency, and measure performance. These technologies may use information about visits to this or other websites.'
+              )}
+            </p>
+            <p>
+              {pick(
+                'उपयोगकर्ता Google Ads Settings पर जाकर विज्ञापन वैयक्तिकरण नियंत्रित या बंद कर सकते हैं। कुछ तृतीय-पक्ष विज्ञापन कुकीज़ के विकल्प www.aboutads.info पर भी उपलब्ध हैं। Google की जानकारी के लिए “How Google uses data when you use our partners’ sites or apps” देखें।',
+                'Users can manage or turn off Google ad personalization through Google Ads Settings. Options for some third-party advertising cookies are also available at www.aboutads.info. For details, read “How Google uses data when you use our partners’ sites or apps.”'
+              )}
+            </p>
+            <p className="break-words">
+              <a className="text-orange-700 underline" href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>
+              {' · '}
+              <a className="text-orange-700 underline" href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">AboutAds opt-out</a>
+              {' · '}
+              <a className="text-orange-700 underline" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses partner-site data</a>
+            </p>
+            <h3 className="text-base font-bold text-slate-900">
+              {pick('5. बाहरी वेबसाइट लिंक', '5. External Website Links')}
+            </h3>
+            <p>
+              {pick(
+                'हमारी वेबसाइट पर सरकारी और अन्य बाहरी वेबसाइटों के लिंक हो सकते हैं। उन वेबसाइटों पर जाने के बाद उनकी अपनी गोपनीयता नीतियां और शर्तें लागू होती हैं; उनकी सामग्री या डेटा प्रथाओं पर हमारा नियंत्रण नहीं है।',
+                'Our website may link to government and other external websites. Their own privacy policies and terms apply after you leave our website; we do not control their content or data practices.'
+              )}
+            </p>
+            <h3 className="text-base font-bold text-slate-900">
+              {pick('6. नीति में बदलाव और संपर्क', '6. Policy Updates & Contact')}
+            </h3>
+            <p>
+              {pick(
+                'हम इस नीति को वेबसाइट की सुविधाओं, विज्ञापन सेवाओं या लागू नियमों में बदलाव के अनुसार अपडेट कर सकते हैं। गोपनीयता संबंधी प्रश्नों के लिए Sarkaritalk23@gmail.com पर संपर्क करें।',
+                'We may update this policy when website features, advertising services, or applicable requirements change. For privacy questions, contact Sarkaritalk23@gmail.com.'
               )}
             </p>
           </div>
@@ -345,12 +390,12 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
                 <div className="p-6 bg-emerald-50 border border-emerald-300 rounded-2xl text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
                   <h4 className="font-bold text-emerald-900 text-base">
-                    {pick('आपका संदेश प्राप्त हो गया है!', 'Your message has been received!')}
+                    {pick('आपके ईमेल ऐप में संदेश का ड्राफ्ट खुलना चाहिए। भेजने के लिए कृपया ईमेल ऐप में Send दबाएँ।', 'An email draft should open in your mail app. Please press Send there to submit your message.')}
                   </h4>
                   <p className="text-xs text-emerald-700">
                     {pick(
-                      'Sarkari Talk संपादकीय टीम आपके सुझाव/सुधार की समीक्षा करेगी। धन्यवाद!',
-                      'The Sarkari Talk editorial team will review your feedback shortly. Thank you!'
+                      'संदेश तभी प्राप्त होगा जब आप अपने ईमेल ऐप से उसे भेजेंगे। धन्यवाद!',
+                      'Your message is received only after you send it from your email app. Thank you!'
                     )}
                   </p>
                 </div>

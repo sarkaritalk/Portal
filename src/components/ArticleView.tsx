@@ -27,7 +27,6 @@ interface ArticleViewProps {
   allArticles: ServiceArticle[];
   videos: YouTubeVideo[];
   onNavigate: (tab: string, param?: string) => void;
-  onOpenVideo?: (video: YouTubeVideo) => void;
 }
 
 export const ArticleView: React.FC<ArticleViewProps> = ({
@@ -35,7 +34,6 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   allArticles,
   videos,
   onNavigate,
-  onOpenVideo,
 }) => {
   const { language, isHindi, isEnglish, isBilingual, pick } = useLanguage();
   const [checkedDocs, setCheckedDocs] = useState<Record<number, boolean>>({});
@@ -659,29 +657,21 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                   <Youtube className="w-4 h-4 text-red-600" />
                   {pick('संबंधित वीडियो ट्यूटोरियल', 'Related Video Tutorial')}
                 </h4>
-                <div 
-                  onClick={() => onOpenVideo && onOpenVideo(relatedVideo)}
-                  className="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer hover:border-red-400 transition-all shadow-2xs"
-                >
+                <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shadow-2xs">
                   <div className="relative aspect-video bg-slate-900 overflow-hidden">
-                    <img
-                      src={`https://img.youtube.com/vi/${relatedVideo.youtubeId}/hqdefault.jpg`}
-                      alt={relatedVideoTitle}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                      loading="lazy"
-                    />
+                    <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-black" />
                     <div className="absolute inset-0 bg-slate-950/30 flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg">
                         <Youtube className="w-5 h-5 fill-current" />
                       </div>
                     </div>
                   </div>
                   <div className="p-2.5">
-                    <h5 className="text-xs font-bold text-slate-900 line-clamp-2 group-hover:text-red-700">
+                    <h5 className="text-xs font-bold text-slate-900 line-clamp-2">
                       {relatedVideoTitle}
                     </h5>
                     <span className="text-[10px] text-slate-500 mt-1 block">
-                      {pick('वीडियो गाइड देखें →', 'Watch Video Guide →')}
+                      {pick('वीडियो गाइड देखें', 'Video Guide')}
                     </span>
                   </div>
                 </div>
