@@ -9,7 +9,6 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { ArticleView } from './components/ArticleView';
 import { CategoryPage } from './components/CategoryPage';
-import { VideoLibrary } from './components/VideoLibrary';
 import { PortalsDirectory } from './components/PortalsDirectory';
 import { StatusTrackerHub } from './components/StatusTrackerHub';
 import { AdminPanel } from './components/AdminPanel';
@@ -82,6 +81,8 @@ export default function App() {
         setActiveTab('bihar-schemes');
       } else if (tabParam === 'eligibility') {
         setEligibilityOpen(true);
+      } else if (tabParam === 'videos') {
+        setActiveTab('home');
       } else if (tabParam) {
         setActiveTab(tabParam);
       } else {
@@ -210,7 +211,7 @@ export default function App() {
         {activeTab === 'home' && (
           <HomePage
             articles={articles}
-            videos={videos}
+            videos={[]}
             onNavigate={navigateTo}
             onOpenSearch={() => setSearchModalOpen(true)}
             onOpenVideo={(video) => setVideoModal(video)}
@@ -278,7 +279,7 @@ export default function App() {
           <ArticleView
             article={currentArticle}
             allArticles={articles}
-            videos={videos}
+            videos={[]}
             onNavigate={navigateTo}
             onOpenVideo={(video) => setVideoModal(video)}
           />
@@ -291,16 +292,6 @@ export default function App() {
             onSelectArticle={(slug) => navigateTo('article', slug)}
             onNavigateHome={() => navigateTo('home')}
             onSelectCategory={(id) => navigateTo('category', id)}
-          />
-        )}
-
-        {activeTab === 'videos' && (
-          <VideoLibrary
-            videos={videos}
-            onNavigateToArticle={(slug) => navigateTo('article', slug)}
-            selectedVideoModal={videoModal}
-            onCloseVideoModal={() => setVideoModal(null)}
-            onOpenVideoModal={(video) => setVideoModal(video)}
           />
         )}
 
