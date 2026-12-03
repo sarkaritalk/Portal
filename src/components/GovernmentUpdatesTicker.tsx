@@ -87,6 +87,7 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={copy ? -1 : 0}
       className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-amber-300/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
     >
       <span className="text-amber-300">{pick(item.categoryHi, item.categoryEn, `${item.categoryHi} • ${item.categoryEn}`)}</span>
@@ -105,6 +106,7 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
     <button
       key={`${copy ? 'copy-' : ''}${article.id}`}
       type="button"
+      tabIndex={copy ? -1 : 0}
       onClick={() => onNavigate('article', article.slug)}
       className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-sky-200/60 hover:bg-sky-300/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-200"
     >
