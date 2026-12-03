@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Youtube, Play, Calendar, FileText, X } from 'lucide-react';
+import { Youtube, Play, Calendar, FileText } from 'lucide-react';
 import { YouTubeVideo, CategoryId } from '../types';
 import { CATEGORIES } from '../data/categories';
 import { useLanguage } from '../context/LanguageContext';
@@ -8,17 +8,11 @@ import { VIDEOS_EN, pickText } from '../data/translations/directoryTranslations'
 interface VideoLibraryProps {
   videos: YouTubeVideo[];
   onNavigateToArticle: (slug: string) => void;
-  selectedVideoModal?: YouTubeVideo | null;
-  onCloseVideoModal?: () => void;
-  onOpenVideoModal?: (video: YouTubeVideo) => void;
 }
 
 export const VideoLibrary: React.FC<VideoLibraryProps> = ({
   videos,
   onNavigateToArticle,
-  selectedVideoModal,
-  onCloseVideoModal,
-  onOpenVideoModal,
 }) => {
   const { language, isHindi, isEnglish, isBilingual, pick } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
@@ -163,45 +157,6 @@ export const VideoLibrary: React.FC<VideoLibraryProps> = ({
         })}
       </div>
 
-      {/* Video Modal Player */}
-      {selectedVideoModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
-              <h4 className="text-sm font-bold truncate pr-4">{getVideoTitle(selectedVideoModal)}</h4>
-              <button
-                onClick={onCloseVideoModal}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="aspect-video bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${selectedVideoModal.youtubeId}?autoplay=1`}
-                title={getVideoTitle(selectedVideoModal)}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="p-4 sm:p-5 flex items-center justify-between gap-3 bg-slate-50">
-              <p className="text-xs text-slate-600 line-clamp-1">{getVideoDesc(selectedVideoModal)}</p>
-              {selectedVideoModal.relatedArticleSlug && (
-                <button
-                  onClick={() => {
-                    if (onCloseVideoModal) onCloseVideoModal();
-                    onNavigateToArticle(selectedVideoModal.relatedArticleSlug!);
-                  }}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl whitespace-nowrap cursor-pointer"
-                >
-                  {pick('लिखित गाइड खोलें', 'Open Written Guide')}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
