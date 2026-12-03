@@ -29,10 +29,9 @@ import {
 import { updatePageMetadata, generateArticleJsonLd, BASE_SITE_NAME } from './utils/seo';
 import { useLanguage } from './context/LanguageContext';
 import { localizeArticle } from './data/translations/articleTranslations';
-import { VIDEOS_EN } from './data/translations/directoryTranslations';
 
 export default function App() {
-  const { language, isHindi, isEnglish, pick } = useLanguage();
+  const { language, isHindi, pick } = useLanguage();
   const [articles, setArticles] = useState<ServiceArticle[]>(() => getStoredArticles());
   const [videos, setVideos] = useState<YouTubeVideo[]>(() => getStoredVideos());
   const [bookmarks] = useState<string[]>(() => getBookmarks());
@@ -47,7 +46,6 @@ export default function App() {
 
   // Modals
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [videoModal, setVideoModal] = useState<YouTubeVideo | null>(null);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
   const [seoModalType, setSeoModalType] = useState<'sitemap' | 'robots' | null>(null);
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
@@ -177,22 +175,6 @@ export default function App() {
     ? articles.find(a => a.slug === selectedArticleSlug) || articles[0]
     : null;
 
-  const modalVideoTitle = videoModal
-    ? isHindi
-      ? videoModal.titleHi
-      : isEnglish
-        ? videoModal.titleEn
-        : `${videoModal.titleHi} (${videoModal.titleEn})`
-    : '';
-
-  const modalVideoDesc = videoModal
-    ? isHindi
-      ? videoModal.description
-      : isEnglish
-        ? (VIDEOS_EN[videoModal.id] || videoModal.description)
-        : videoModal.description
-    : '';
-
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
       
@@ -297,8 +279,6 @@ export default function App() {
           <VideoLibrary
             videos={videos}
             onNavigateToArticle={(slug) => navigateTo('article', slug)}
-            selectedVideoModal={videoModal}
-            onCloseVideoModal={() => setVideoModal(null)}
           />
         )}
 
@@ -359,46 +339,6 @@ export default function App() {
         }}
         onNavigateTab={navigateTo}
       />
-
-      {videoModal && activeTab !== 'videos' && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-150">
-          <div className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div className="p-4 bg-slate-900 text-white flex items-center justify-between">
-              <h4 className="text-sm font-bold truncate pr-4">{modalVideoTitle}</h4>
-              <button
-                onClick={() => setVideoModal(null)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <div className="aspect-video bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${videoModal.youtubeId}?autoplay=1`}
-                title={modalVideoTitle}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
-            </div>
-            <div className="p-4 flex items-center justify-between gap-3 bg-slate-50">
-              <p className="text-xs text-slate-600 line-clamp-1">{modalVideoDesc}</p>
-              {videoModal.relatedArticleSlug && (
-                <button
-                  onClick={() => {
-                    const slug = videoModal.relatedArticleSlug!;
-                    setVideoModal(null);
-                    navigateTo('article', slug);
-                  }}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl whitespace-nowrap cursor-pointer"
-                >
-                  {pick('लिखित गाइड खोलें', 'Open Written Guide')}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       <NewsletterModal
         isOpen={newsletterOpen}
