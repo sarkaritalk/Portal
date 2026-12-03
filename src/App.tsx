@@ -211,7 +211,7 @@ export default function App() {
         {activeTab === 'home' && (
           <HomePage
             articles={articles}
-            videos={[]}
+            videos={videos}
             onNavigate={navigateTo}
             onOpenSearch={() => setSearchModalOpen(true)}
             onOpenVideo={(video) => setVideoModal(video)}
