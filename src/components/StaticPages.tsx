@@ -52,8 +52,8 @@ export const StaticPages: React.FC<StaticPageProps> = ({ pageId, onNavigate }) =
             <div className="p-4 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 font-medium">
               <strong>{pick('महत्वपूर्ण घोषणा:', 'Important Notice:')}</strong>{' '}
               {pick(
-                'Sarkari Talk (sarkaritalk.in) एक पूर्णतः स्वतंत्र और गैर-सरकारी वेबसाइट है। इसका भारत सरकार (Government of India) या बिहार सरकार (Government of Bihar) या किसी भी अन्य राज्य सरकार अथवा सरकारी विभाग से कोई प्रत्यक्ष या अप्रत्यक्ष संबंध नहीं है।',
-                'Sarkari Talk (sarkaritalk.in) is a strictly independent and non-government informational website. It has no direct or indirect affiliation with the Government of India, the Government of Bihar, or any other state government department or ministry.'
+                'Sarkari Talk एक पूर्णतः स्वतंत्र और गैर-सरकारी वेबसाइट है। इसका भारत सरकार (Government of India) या बिहार सरकार (Government of Bihar) या किसी भी अन्य राज्य सरकार अथवा सरकारी विभाग से कोई प्रत्यक्ष या अप्रत्यक्ष संबंध नहीं है।',
+                'Sarkari Talk is a strictly independent and non-government informational website. It has no direct or indirect affiliation with the Government of India, the Government of Bihar, or any other state government department or ministry.'
               )}
             </div>
 
