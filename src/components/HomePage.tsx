@@ -134,7 +134,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* 2. Hero Content Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="mb-5 sm:mb-7">
             <GovernmentUpdatesTicker articles={articles} onNavigate={onNavigate} />
           </div>
