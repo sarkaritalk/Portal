@@ -201,10 +201,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={handleScrollToTools}
-                className="inline-flex items-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-red-500/40"
+                className="group inline-flex items-center gap-2.5 px-8 py-3.5 sm:py-4 rounded-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer border border-red-500/40"
               >
                 <span>{pick('सभी टूल्स देखें', 'Explore All Tools', 'Explore All Tools • सभी टूल्स देखें')}</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-5 h-5 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.75)] group-active:translate-x-2" />
               </button>
             </div>
 
