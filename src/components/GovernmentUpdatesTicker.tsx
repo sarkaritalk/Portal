@@ -97,17 +97,17 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={copy ? -1 : 0}
-      className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-amber-300/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+      className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.045] px-2.5 py-1.5 text-[10px] sm:text-[11px] font-semibold text-white/95 transition-colors hover:border-amber-300/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
     >
-      <span className="text-amber-300">{pick(item.categoryHi, item.categoryEn, `${item.categoryHi} • ${item.categoryEn}`)}</span>
+      <span className="text-amber-300 text-[9px] sm:text-[10px]">{pick(item.categoryHi, item.categoryEn, `${item.categoryHi} • ${item.categoryEn}`)}</span>
       <span className="text-white/90">{pick(item.titleHi, item.titleEn, `${item.titleHi} • ${item.titleEn}`)}</span>
       {item.deadlinePrompt && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-1 text-[10px] font-black text-slate-950">
-          <Clock3 className="h-3 w-3" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950">
+          <Clock3 className="h-2.5 w-2.5" />
           {pick('अंतिम तिथि देखें', 'Check Last Date', 'अंतिम तिथि देखें / Check Last Date')}
         </span>
       )}
-      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
+      <ArrowUpRight className="h-3 w-3 shrink-0 text-slate-300" />
     </a>
   ));
 
@@ -117,49 +117,43 @@ export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = (
       type="button"
       tabIndex={copy ? -1 : 0}
       onClick={() => onNavigate('article', article.slug)}
-      className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-sky-200/60 hover:bg-sky-300/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-200"
+      className="inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-sky-300/15 bg-sky-300/[0.07] px-2.5 py-1.5 text-[10px] sm:text-[11px] font-semibold text-white/95 transition-colors hover:border-sky-200/60 hover:bg-sky-300/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-200"
     >
-      <span className="rounded-full bg-sky-200/15 px-2 py-1 text-[10px] font-black uppercase tracking-wide text-sky-200">
+      <span className="rounded-full bg-sky-200/10 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-sky-200">
         {pick('सत्यापित गाइड', 'Verified Guide', 'सत्यापित गाइड • Verified')}
       </span>
       <span>{isHindi ? article.titleHi : isEnglish ? article.titleEn : `${article.titleHi} • ${article.titleEn}`}</span>
-      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-sky-200" />
+      <ArrowUpRight className="h-3 w-3 shrink-0 text-sky-200" />
     </button>
   ));
 
   return (
     <section
       aria-label={pick('सरकारी अपडेट और आधिकारिक सूचनाएँ', 'Government updates and official notices')}
-      className="w-full overflow-hidden rounded-2xl border border-white/20 bg-slate-950/65 shadow-lg shadow-slate-950/20 backdrop-blur-md"
+      className="w-full max-w-[88%] sm:max-w-2xl overflow-hidden rounded-xl border border-white/15 bg-slate-950/40 shadow-md shadow-slate-950/10 backdrop-blur-sm"
     >
-      <div className="flex min-h-[58px] items-stretch">
-        <div className="z-10 flex shrink-0 items-center gap-2 border-r border-white/15 bg-gradient-to-br from-red-600 to-red-700 px-3 sm:px-4">
-          <BellRing className="h-4 w-4 shrink-0 text-white" />
-          <span className="max-w-[92px] text-[10px] sm:max-w-none sm:text-xs font-black leading-tight tracking-wide text-white">
+      <div className="flex min-h-[42px] items-stretch">
+        <div className="z-10 flex shrink-0 items-center gap-1.5 border-r border-white/10 bg-red-700/85 px-2.5 sm:px-3">
+          <BellRing className="h-3.5 w-3.5 shrink-0 text-white" />
+          <span className="max-w-[76px] text-[9px] sm:max-w-none sm:text-[10px] font-extrabold leading-tight tracking-wide text-white">
             {pick('सरकारी अपडेट', 'GOVT UPDATES', 'सरकारी अपडेट • GOVT UPDATES')}
           </span>
         </div>
 
         <div className="government-ticker__viewport flex min-w-0 flex-1 items-center overflow-hidden">
-          <div className="government-ticker__track flex w-max shrink-0 items-center gap-3 py-2.5 pl-3">
-            <div className="flex shrink-0 items-center gap-3">
+          <div className="government-ticker__track flex w-max shrink-0 items-center gap-2 py-1.5 pl-2">
+            <div className="flex shrink-0 items-center gap-2">
               {renderOfficialLinks()}
               {renderGuides()}
             </div>
-            <div className="flex shrink-0 items-center gap-3" aria-hidden="true">
+            <div className="flex shrink-0 items-center gap-2" aria-hidden="true">
               {renderOfficialLinks(true)}
               {renderGuides(true)}
             </div>
           </div>
         </div>
       </div>
-      <p className="border-t border-white/10 px-3 py-1.5 text-[10px] leading-relaxed text-slate-300 sm:px-4">
-        {pick(
-          'आवेदन की स्थिति और अंतिम तिथि हमेशा संबंधित आधिकारिक पोर्टल पर जाँचें। सरकारी TALK एक स्वतंत्र सूचना पोर्टल है।',
-          'Always verify application status and closing dates on the relevant official portal. SARKARI TALK is an independent information portal.',
-          'आधिकारिक पोर्टल पर अंतिम तिथि जाँचें • Verify deadlines on official portals'
-        )}
-      </p>
+
     </section>
   );
 };
