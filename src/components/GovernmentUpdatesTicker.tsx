@@ -1,0 +1,141 @@
+import React from 'react';
+import { ArrowUpRight, BellRing, Clock3 } from 'lucide-react';
+import { ServiceArticle } from '../types';
+import { useLanguage } from '../context/LanguageContext';
+
+interface GovernmentUpdatesTickerProps {
+  articles: ServiceArticle[];
+  onNavigate: (tab: string, param?: string) => void;
+}
+
+type TickerLink = {
+  id: string;
+  category: string;
+  title: string;
+  url: string;
+  deadlinePrompt?: boolean;
+};
+
+const OFFICIAL_LINKS: TickerLink[] = [
+  {
+    id: 'pib',
+    category: 'Government Updates',
+    title: 'Latest Government of India press releases',
+    url: 'https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1',
+  },
+  {
+    id: 'ncs',
+    category: 'Government Jobs',
+    title: 'Government job vacancies — National Career Service',
+    url: 'https://www.ncs.gov.in/pages/govt-job-vacancies.aspx',
+    deadlinePrompt: true,
+  },
+  {
+    id: 'upsc',
+    category: 'Recruitment & Exams',
+    title: 'UPSC active examinations and application notices',
+    url: 'https://www.upsc.gov.in/active-examinations/',
+    deadlinePrompt: true,
+  },
+  {
+    id: 'bpsc',
+    category: 'Bihar Recruitment',
+    title: 'BPSC recruitment notices',
+    url: 'https://bpsc.bihar.gov.in/recruitment/',
+    deadlinePrompt: true,
+  },
+  {
+    id: 'bssc',
+    category: 'Bihar Recruitment',
+    title: 'BSSC official notices and advertisements',
+    url: 'https://bssc.bihar.gov.in/',
+    deadlinePrompt: true,
+  },
+  {
+    id: 'schemes',
+    category: 'Government Schemes',
+    title: 'Find Central and State Government schemes — myScheme',
+    url: 'https://www.myscheme.gov.in/',
+  },
+];
+
+export const GovernmentUpdatesTicker: React.FC<GovernmentUpdatesTickerProps> = ({ articles, onNavigate }) => {
+  const { isHindi, isEnglish, isBilingual, pick } = useLanguage();
+
+  const publishedGuides = [...articles]
+    .filter(article => article.status === 'published' && article.statusVerification === 'verified')
+    .sort((a, b) => new Date(b.verifiedDate).getTime() - new Date(a.verifiedDate).getTime())
+    .slice(0, 4);
+
+  const renderOfficialLinks = (copy = false) => OFFICIAL_LINKS.map(item => (
+    <a
+      key={`${copy ? 'copy-' : ''}${item.id}`}
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-amber-300/60 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300"
+    >
+      <span className="text-amber-300">{item.category}</span>
+      <span className="text-white/90">{pick(item.title, item.title, `${item.title} • ${item.category}`)}</span>
+      {item.deadlinePrompt && (
+        <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-1 text-[10px] font-black text-slate-950">
+          <Clock3 className="h-3 w-3" />
+          {pick('अंतिम तिथि देखें', 'Check Last Date', 'अंतिम तिथि देखें / Check Last Date')}
+        </span>
+      )}
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
+    </a>
+  ));
+
+  const renderGuides = (copy = false) => publishedGuides.map(article => (
+    <button
+      key={`${copy ? 'copy-' : ''}${article.id}`}
+      type="button"
+      onClick={() => onNavigate('article', article.slug)}
+      className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-2 text-[11px] sm:text-xs font-semibold text-white/95 transition-colors hover:border-sky-200/60 hover:bg-sky-300/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-200"
+    >
+      <span className="rounded-full bg-sky-200/15 px-2 py-1 text-[10px] font-black uppercase tracking-wide text-sky-200">
+        {pick('सत्यापित गाइड', 'Verified Guide', 'सत्यापित गाइड • Verified')}
+      </span>
+      <span>{isHindi ? article.titleHi : isEnglish ? article.titleEn : `${article.titleHi} • ${article.titleEn}`}</span>
+      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-sky-200" />
+    </button>
+  ));
+
+  return (
+    <section
+      aria-label={pick('सरकारी अपडेट और आधिकारिक सूचनाएँ', 'Government updates and official notices')}
+      className="w-full overflow-hidden rounded-2xl border border-white/20 bg-slate-950/65 shadow-lg shadow-slate-950/20 backdrop-blur-md"
+    >
+      <div className="flex min-h-[58px] items-stretch">
+        <div className="z-10 flex shrink-0 items-center gap-2 border-r border-white/15 bg-gradient-to-br from-red-600 to-red-700 px-3 sm:px-4">
+          <BellRing className="h-4 w-4 shrink-0 text-white" />
+          <span className="max-w-[92px] text-[10px] sm:max-w-none sm:text-xs font-black leading-tight tracking-wide text-white">
+            {pick('सरकारी अपडेट', 'GOVT UPDATES', 'सरकारी अपडेट • GOVT UPDATES')}
+          </span>
+          <span className="ml-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-300 ring-2 ring-emerald-300/20" aria-hidden="true" />
+        </div>
+
+        <div className="government-ticker__viewport flex min-w-0 flex-1 items-center overflow-hidden">
+          <div className="government-ticker__track flex w-max shrink-0 items-center gap-3 py-2.5 pl-3">
+            <div className="flex shrink-0 items-center gap-3">
+              {renderOfficialLinks()}
+              {renderGuides()}
+            </div>
+            <div className="flex shrink-0 items-center gap-3" aria-hidden="true">
+              {renderOfficialLinks(true)}
+              {renderGuides(true)}
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="border-t border-white/10 px-3 py-1.5 text-[10px] leading-relaxed text-slate-300 sm:px-4">
+        {pick(
+          'आवेदन की स्थिति और अंतिम तिथि हमेशा संबंधित आधिकारिक पोर्टल पर जाँचें। सरकारी TALK एक स्वतंत्र सूचना पोर्टल है।',
+          'Always verify application status and closing dates on the relevant official portal. SARKARI TALK is an independent information portal.',
+          'आधिकारिक पोर्टल पर अंतिम तिथि जाँचें • Verify deadlines on official portals'
+        )}
+      </p>
+    </section>
+  );
+};
