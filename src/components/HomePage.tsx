@@ -580,18 +580,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="bg-slate-800/80 rounded-2xl border border-slate-700 overflow-hidden group flex flex-col justify-between hover:border-red-500 transition-all shadow-xs"
                 >
                   <div>
-                    <div 
-                      onClick={() => onOpenVideo(video)}
-                      className="relative aspect-video bg-black overflow-hidden cursor-pointer"
-                    >
-                      <img
-                        src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
-                        alt={videoTitle}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-                        <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="relative aspect-video bg-black overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-black" />
+                      <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg">
                           <Youtube className="w-5 h-5 fill-current" />
                         </div>
                       </div>
@@ -606,9 +598,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span className="text-[10px] font-bold text-amber-400 block">
                         {video.publishedDate}
                       </span>
-                      <h3 
-                        onClick={() => onOpenVideo(video)}
-                        className="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 cursor-pointer leading-snug"
+                      <h3
+                        className="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 leading-snug"
                       >
                         {videoTitle}
                       </h3>
@@ -617,8 +608,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                   <div className="p-3.5 pt-0">
                     <button
-                      onClick={() => onOpenVideo(video)}
-                      className="w-full py-2 bg-slate-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      type="button"
+                      aria-disabled="true"
+                      className="w-full py-2 bg-slate-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 cursor-default"
                     >
                       <span>{pick('वीडियो देखें', 'Watch Video')}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
