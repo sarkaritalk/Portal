@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     const root = homeMotionRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     root.classList.add('sarkari-motion-ready');
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section, :scope > div > section, :scope .grid > *'));
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section, :scope > div > section, #browse-by-category .grid > *'));
     targets.forEach((el, index) => {
       el.classList.add('sarkari-scroll-reveal');
       el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
@@ -288,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ============================================================
           SECTION D: BROWSE BY CATEGORY
          ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="browse-by-category" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold uppercase tracking-wider mb-2 border border-blue-200">
