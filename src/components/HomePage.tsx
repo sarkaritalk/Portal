@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   ArrowRight, 
   ExternalLink, 
@@ -56,6 +56,28 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { language, isHindi, isEnglish, isBilingual, pick } = useLanguage();
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
   const [activePortalFilter, setActivePortalFilter] = useState<'all' | 'Bihar' | 'Central'>('all');
+  const homeMotionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = homeMotionRef.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    root.classList.add('sarkari-motion-ready');
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section, :scope > div > section, :scope .grid > *'));
+    targets.forEach((el, index) => {
+      el.classList.add('sarkari-scroll-reveal');
+      el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sarkari-scroll-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
 
   const whatsAppUrl = getWhatsAppUrl();
 
@@ -110,7 +132,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16">
+    <div ref={homeMotionRef} className="space-y-12 sm:space-y-16 pb-16">
       
       {/* ============================================================
           SECTION B: PREMIUM IMMERSIVE HERO BANNER
