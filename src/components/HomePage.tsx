@@ -61,7 +61,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     const root = homeMotionRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     root.classList.add('sarkari-motion-ready');
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section, :scope > div > section, #browse-by-category .grid > *'));
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section:not(#bihar-services-section), :scope > div > section:not(#bihar-services-section), #browse-by-category .grid > *'));
     targets.forEach((el, index) => {
       el.classList.add('sarkari-scroll-reveal');
       el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
