@@ -61,15 +61,27 @@ export const HomePage: React.FC<HomePageProps> = ({
     const root = homeMotionRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     root.classList.add('sarkari-motion-ready');
-    // Reveal every homepage section and its content cards, not only the outer sections.
-    // The Bihar directory is intentionally excluded as one tall section; its individual service cards still animate.
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(
-      ':scope > section:not(#bihar-services-section), :scope > div > section:not(#bihar-services-section), section:not(#bihar-services-section) .grid > *, #bihar-services-section .grid > *, section:not(#bihar-services-section) .space-y-3 > *'
-    ));
+
+    // Animate each visible section and the actual cards/rows inside every directory.
+    // Never hide a long parent container: only its smaller children are observed.
+    const selector = [
+      ':scope > section',
+      ':scope > div > section',
+      'section .grid > *',
+      'section .space-y-3 > *',
+      'section .space-y-4 > *',
+      'section article',
+      '#bihar-services-section .grid > *',
+      '#bihar-services-section .space-y-3 > *'
+    ].join(', ');
+    const targets = Array.from(new Set(root.querySelectorAll<HTMLElement>(selector)))
+      .filter((el) => !el.closest('[data-no-scroll-reveal]'));
+
     targets.forEach((el, index) => {
       el.classList.add('sarkari-scroll-reveal');
-      el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
+      el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
     });
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -77,7 +89,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -3% 0px' });
+
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
