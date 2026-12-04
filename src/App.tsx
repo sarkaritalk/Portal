@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
+import { Logo } from './components/Logo';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { ArticleView } from './components/ArticleView';
@@ -33,6 +34,17 @@ import { localizeArticle } from './data/translations/articleTranslations';
 export default function App() {
   const { language, isHindi, pick } = useLanguage();
   const [articles, setArticles] = useState<ServiceArticle[]>(() => getStoredArticles());
+  const [showIntro, setShowIntro] = useState(true);
+  const [introLeaving, setIntroLeaving] = useState(false);
+
+  useEffect(() => {
+    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 1120);
+    const removeTimer = window.setTimeout(() => setShowIntro(false), 1580);
+    return () => {
+      window.clearTimeout(leaveTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, []);
   const [videos, setVideos] = useState<YouTubeVideo[]>(() => getStoredVideos());
   const [bookmarks] = useState<string[]>(() => getBookmarks());
 
@@ -177,6 +189,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
+      {showIntro && (
+        <div className={`sarkari-intro-screen ${introLeaving ? 'sarkari-intro-leaving' : ''}`} aria-label="SARKARI TALK" role="status">
+          <div className="sarkari-intro-glow" />
+          <div className="sarkari-intro-brand">
+            <Logo size="lg" lightText={true} showTagline={true} />
+          </div>
+          <div className="sarkari-intro-line"><span /></div>
+        </div>
+      )}
       
       {/* Universal Header */}
       <Header
