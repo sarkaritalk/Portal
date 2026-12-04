@@ -61,7 +61,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     const root = homeMotionRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     root.classList.add('sarkari-motion-ready');
-    const targets = Array.from(root.querySelectorAll<HTMLElement>(':scope > section:not(#bihar-services-section), :scope > div > section:not(#bihar-services-section), #browse-by-category .grid > *'));
+    // Reveal every homepage section and its content cards, not only the outer sections.
+    // The Bihar directory is intentionally excluded as one tall section; its individual service cards still animate.
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(
+      ':scope > section:not(#bihar-services-section), :scope > div > section:not(#bihar-services-section), section:not(#bihar-services-section) .grid > *, #bihar-services-section .grid > *, section:not(#bihar-services-section) .space-y-3 > *'
+    ));
     targets.forEach((el, index) => {
       el.classList.add('sarkari-scroll-reveal');
       el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
@@ -73,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+    }, { threshold: 0.06, rootMargin: '0px 0px -8% 0px' });
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
