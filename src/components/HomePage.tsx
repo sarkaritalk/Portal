@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   ArrowRight, 
   ExternalLink, 
@@ -56,6 +56,45 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { language, isHindi, isEnglish, isBilingual, pick } = useLanguage();
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
   const [activePortalFilter, setActivePortalFilter] = useState<'all' | 'Bihar' | 'Central'>('all');
+  const homeMotionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = homeMotionRef.current;
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    root.classList.add('sarkari-motion-ready');
+
+    // Animate each visible section and the actual cards/rows inside every directory.
+    // Never hide a long parent container: only its smaller children are observed.
+    const selector = [
+      ':scope > section',
+      ':scope > div > section',
+      'section .grid > *',
+      'section .space-y-3 > *',
+      'section .space-y-4 > *',
+      'section article',
+      '#bihar-services-section .grid > *',
+      '#bihar-services-section .space-y-3 > *'
+    ].join(', ');
+    const targets = Array.from(new Set(root.querySelectorAll<HTMLElement>(selector)))
+      .filter((el) => !el.closest('[data-no-scroll-reveal]'));
+
+    targets.forEach((el, index) => {
+      el.classList.add('sarkari-scroll-reveal');
+      el.style.setProperty('--sarkari-reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('sarkari-scroll-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -3% 0px' });
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
 
   const whatsAppUrl = getWhatsAppUrl();
 
@@ -110,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 pb-16">
+    <div ref={homeMotionRef} className="space-y-12 sm:space-y-16 pb-16">
       
       {/* ============================================================
           SECTION B: PREMIUM IMMERSIVE HERO BANNER
@@ -266,7 +305,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ============================================================
           SECTION D: BROWSE BY CATEGORY
          ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="browse-by-category" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold uppercase tracking-wider mb-2 border border-blue-200">

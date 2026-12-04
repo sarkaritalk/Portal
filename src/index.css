@@ -45,3 +45,105 @@
     overscroll-behavior-x: contain;
   }
 }
+
+
+/* Premium scroll reveal for homepage sections and cards. */
+.sarkari-motion-ready .sarkari-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 680ms cubic-bezier(.22,1,.36,1), transform 680ms cubic-bezier(.22,1,.36,1);
+  transition-delay: var(--sarkari-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.sarkari-motion-ready .sarkari-scroll-reveal.sarkari-scroll-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sarkari-scroll-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+
+/* Reliable, subtle scroll reveals for homepage sections and mid-page cards. */
+.sarkari-motion-ready .sarkari-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 720ms cubic-bezier(.2,.75,.25,1), transform 720ms cubic-bezier(.2,.75,.25,1);
+  transition-delay: var(--sarkari-reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.sarkari-motion-ready .sarkari-scroll-reveal.sarkari-scroll-revealed {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+  will-change: auto;
+}
+
+/* Short branded intro: elegant fade/scale, then reveal the real page without a jump. */
+.sarkari-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #18356d 0%, #0b1b3d 48%, #061127 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 460ms cubic-bezier(.22,1,.36,1), visibility 460ms ease;
+}
+.sarkari-intro-glow {
+  position: absolute;
+  width: min(76vw, 520px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255,180,55,.16), rgba(255,180,55,0) 68%);
+  animation: sarkari-intro-pulse 1.6s ease-in-out both;
+}
+.sarkari-intro-brand {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0,14px,0) scale(.96);
+  animation: sarkari-intro-brand-in 680ms cubic-bezier(.2,.8,.2,1) 80ms forwards;
+}
+.sarkari-intro-line {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 3px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(255,255,255,.16);
+}
+.sarkari-intro-line span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff9933, #fff, #138808);
+  animation: sarkari-intro-progress 1.05s ease-in-out both;
+}
+.sarkari-intro-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@keyframes sarkari-intro-brand-in {
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+@keyframes sarkari-intro-pulse {
+  0%,100% { transform: scale(.92); opacity: .65; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes sarkari-intro-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(260%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sarkari-scroll-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .sarkari-intro-screen { transition: none; }
+  .sarkari-intro-brand, .sarkari-intro-glow, .sarkari-intro-line span { animation: none; opacity: 1; transform: none; }
+}
